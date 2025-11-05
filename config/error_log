@@ -1,0 +1,56 @@
+[08-Aug-2025 12:44:52 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/database.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/database.php on line 19
+[08-Aug-2025 12:44:53 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/mail.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/mail.php on line 17
+[08-Aug-2025 12:44:53 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/app.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/app.php on line 16
+[08-Aug-2025 12:44:53 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/services.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/services.php on line 19
+[09-Aug-2025 06:38:31 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/database.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/database.php on line 19
+[09-Aug-2025 06:38:31 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/mail.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/mail.php on line 17
+[09-Aug-2025 06:38:32 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/app.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/app.php on line 16
+[09-Aug-2025 06:38:32 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/services.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/services.php on line 19
+[09-Aug-2025 17:53:58 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/database.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/database.php on line 19
+[09-Aug-2025 17:53:58 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/mail.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/mail.php on line 17
+[09-Aug-2025 17:53:58 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/app.php:16
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/app.php on line 16
+[09-Aug-2025 17:53:58 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/services.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/services.php on line 19
+[11-Aug-2025 21:58:27 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/services.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/services.php on line 19
+[11-Aug-2025 21:58:57 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function env() in /home/bdaidorg/admin.zeropluslegal.com/config/database.php:19
+Stack trace:
+#0 {main}
+  thrown in /home/bdaidorg/admin.zeropluslegal.com/config/database.php on line 19
