@@ -31,67 +31,35 @@ use App\Http\Controllers\Api\CaseExtraFeeAction;
 use App\Http\Controllers\Api\PaymentMethodAction;
 use App\Http\Controllers\Api\ExpenseCategoryAction;
 
-use App\Http\Controllers\Api\LegalAssistantController;
-use App\Http\Controllers\Auth\GoogleLoginController;
-use Laravel\Socialite\Facades\Socialite;
 
 
-    Route::get('/auth/google/redirect', function () {
-        return Socialite::driver('google')->stateless()->redirect();
-    });
 
-    Route::get('/auth/google/callback', function () {
-        try {
-            $googleUser = Socialite::driver('google')->stateless()->user();
-        } catch (\Exception $e) {
-            \Log::error("Google Login Error: " . $e->getMessage());
-            return redirect('/login')->with('error', 'Google login failed.');
-        }
-
-        // Check if user exists or create new
-        $user = \App\Models\User::firstOrCreate(
-            ['email' => $googleUser->email],
-            ['name' => $googleUser->name, 'password' => bcrypt(str()->random(16))]
-        );
-
-        Auth::login($user);
-
-        return redirect('/dashboard')->with('success', 'Login successfully!');
-
-    });
+Route::post('login', [AuthAction::class, 'login'])->name('login');
 
 
-    Route::post('/google-login', [AuthAction::class, 'googleLogin']);
 
-    Route::get('/legal-chips', function () {
-        return DB::table('case_categories')->pluck('name')->take(8);
-    });
-    
-    Route::post('login', [AuthAction::class, 'login'])->name('login');
-    Route::get('logout', [AuthAction::class, 'logout'])->middleware(['auth:sanctum']);
-    
-    Route::post('/legal-assistant-public', [LegalAssistantController::class, 'legalAssistant']);
-                // *****  frontend    ********   //
-    Route::get('home-section/show', [HomeAction::class, 'show']);
-    Route::get('about-section/show', [AboutAction::class, 'show']);
-    Route::get('contact-section/show', [ContactAction::class, 'show']);
-    Route::get('services-section/list', [ServiceAction::class, 'index']);
-    Route::get('testimonial-section/list', [TestimonialAction::class, 'index']);
-    Route::get('team-section/list', [EmployeeAction::class, 'teamlist']);
+Route::get('logout', [AuthAction::class, 'logout'])->middleware(['auth:sanctum']);
+
+            // *****  frontend    ********   //
+Route::get('home-section/show', [HomeAction::class, 'show']);
+Route::get('about-section/show', [AboutAction::class, 'show']);
+Route::get('contact-section/show', [ContactAction::class, 'show']);
+Route::get('services-section/list', [ServiceAction::class, 'index']);
+Route::get('testimonial-section/list', [TestimonialAction::class, 'index']);
+Route::get('team-section/list', [EmployeeAction::class, 'teamlist']);
 
  // *****  admin    ********   //
 Route::middleware('auth:sanctum')->group(function (){
-
-    Route::get('/query-groups', [LegalAssistantController::class, 'getUserQueryGroupsPaginated']);
-
-    Route::post('/legal-assistant', [LegalAssistantController::class, 'legalAssistant']);
+    //profile
     Route::get('get-profile', [AuthAction::class, 'getProfile'])->name('get_profile');
     Route::post('update-profile', [AuthAction::class, 'updateProfile'])->name('update_profile');
     Route::post('update-password', [AuthAction::class, 'updatePassword'])->name('update_password');
     
+    
     Route::get('get-site-settings', [AuthAction::class, 'getSetting'])->name('get-site-settings');
     Route::post('site-settings', [AuthAction::class, 'getSettingUpdate'])->name('site-settings');
     
+
     Route::get('/dashboard', [DashboardAction::class, 'dashboard'])->middleware('permission:dashboard-show');
     Route::prefix('court-list')->group(function () {
         Route::get('/', [CourtListAction::class, 'index']);

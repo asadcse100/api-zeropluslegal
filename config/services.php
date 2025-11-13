@@ -13,12 +13,6 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
-    
-    // config/services.php
-    'openrouter' => [
-        'key' => env('OPENROUTER_API_KEY'),
-    ],
-
 
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),

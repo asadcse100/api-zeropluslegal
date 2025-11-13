@@ -15,8 +15,6 @@ use App\Http\Resources\LoginResource;
 use App\Http\Resources\ProfileResource;
 use Laravel\Sanctum\PersonalAccessToken;
 use Illuminate\Support\Facades\Validator;
-use Laravel\Socialite\Facades\Socialite;
-use Google_Client;
 
 class AuthAction extends Controller
 {
@@ -44,49 +42,6 @@ class AuthAction extends Controller
             return response()->json(['message' => 'Invalid credentials'], 401);
         }
     }
-
-    public function googleLogin(Request $request)
-    {
-            \Log::info('Request body (Laravel parsed)', $request->all());
-    \Log::info('Raw body content', [$request->getContent()]);
-    
-        $idToken = $request->input('id_token') ?? json_decode($request->getContent(), true)['id_token'] ?? null;
-
-        if (!$idToken) {
-            return response()->json(['error' => 'Token missing'], 400);
-        }
-        $client = new Google_Client();
-        $client->setClientId('996975178966-dn4i5kjrmrjajjf55g8qmoqia5vfvt1b.apps.googleusercontent.com');
-        try {
-            $payload = $client->verifyIdToken($idToken);
-        } catch (\Exception $e) {
-            \Log::error("Google ID Token verification failed: " . $e->getMessage());
-            return response()->json(['status' => 'Invalid or expired ID Token', 'message' => $e->getMessage()], 401);
-        }
-
-        if ($payload) {
-            $email = $payload['email'];
-            $name = $payload['name'] ?? 'Unknown';
-
-            $user = User::firstOrCreate(
-                ['email' => $email],
-                ['name' => $name, 'password' => bcrypt(str()->random(16))]
-            );
-
-            // Auth::login($user);
-
-            return response()->json([
-                'success' => true,
-                'user' => $user,
-                'token' => $user->createToken('google-login')->plainTextToken,
-            ]);
-            
-        } else {
-            return response()->json(['status' => 'invalid_token'], 401);
-        }
-    }
-
-
     public function logout(Request $request)
     {
         $token = $request->user()->currentAccessToken();
